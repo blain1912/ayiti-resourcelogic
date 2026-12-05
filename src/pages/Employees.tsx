@@ -81,9 +81,11 @@ export default function Employees() {
     }
   }, [organization]);
 
-  const fetchEmployees = async () => {
+  // silent : recharge la liste sans remplacer la page par « Chargement... »,
+  // sinon la fenêtre d'invitation est recréée et perd le lien d'activation.
+  const fetchEmployees = async (silent = false) => {
     try {
-      setLoading(true);
+      if (silent !== true) setLoading(true);
       const { data, error } = await supabase
         .from("profiles")
         .select(`
@@ -381,7 +383,7 @@ export default function Employees() {
         open={!!inviteEmployee}
         onOpenChange={(v) => !v && setInviteEmployee(null)}
         profile={inviteEmployee}
-        onDone={fetchEmployees}
+        onDone={() => fetchEmployees(true)}
       />
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
