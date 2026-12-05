@@ -61,7 +61,7 @@ export const LeaveReport = () => {
     setLoading(true);
 
     const [{ data: employees }, { data: balances }, { data: requests }] = await Promise.all([
-      supabase.from("profiles").select("id, full_name, unit_id, organizational_units(name)").eq("organization_id", organizationId).eq("approval_status", "approved"),
+      supabase.from("profiles").select("id, full_name, unit_id, organizational_units!profiles_unit_id_fkey(name)").eq("organization_id", organizationId).eq("approval_status", "approved"),
       supabase.from("leave_balances").select("*").eq("organization_id", organizationId).eq("year", selectedYear),
       supabase.from("leave_requests").select("*").eq("organization_id", organizationId).eq("status", "pending"),
     ]);

@@ -89,7 +89,7 @@ export const StaffStatusReport = () => {
 
     const { data: profiles } = await supabase
       .from("profiles")
-      .select("id, full_name, sexe, date_naissance, date_entree_fonction, employee_category, employment_type, position_id, unit_id, professor_grade, professor_date_entree_fonction, organizational_units(name), positions(name, employee_categories(name))")
+      .select("id, full_name, sexe, date_naissance, date_entree_fonction, employee_category, employment_type, position_id, unit_id, professor_grade, professor_date_entree_fonction, organizational_units!profiles_unit_id_fkey(name), positions(name, employee_categories(name))")
       .eq("organization_id", orgId)
       .eq("approval_status", "approved");
 

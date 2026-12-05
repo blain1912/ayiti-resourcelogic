@@ -27,6 +27,7 @@ export const DemographicsReport = () => {
   const [organizationName, setOrganizationName] = useState("");
   const [employees, setEmployees] = useState<EmployeeDemo[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     const init = async () => {
@@ -49,14 +50,15 @@ export const DemographicsReport = () => {
   const fetchData = async () => {
     if (!organizationId) return;
     setLoading(true);
+    setLoadError(false);
 
-    const { data: profiles } = await supabase
+    const { data: profiles, error } = await supabase
       .from("profiles")
-      .select("id, full_name, unit_id, sexe, date_naissance, organizational_units(name)")
+      .select("id, full_name, unit_id, sexe, date_naissance, organizational_units!profiles_unit_id_fkey(name)")
       .eq("organization_id", organizationId)
       .eq("approval_status", "approved");
 
-    if (!profiles) { setLoading(false); return; }
+    if (error || !profiles) { setLoadError(true); setLoading(false); return; }
 
     const now = new Date();
     const data: EmployeeDemo[] = profiles.map(p => {
@@ -117,6 +119,15 @@ export const DemographicsReport = () => {
 
   if (loading && employees.length === 0) {
     return <div className="flex items-center justify-center min-h-[400px]"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>;
+  }
+
+  if (loadError) {
+    return (
+      <div role="alert" className="space-y-3 py-8">
+        <p className="text-destructive">Impossible de charger les employés du rapport démographique.</p>
+        <Button variant="outline" onClick={fetchData}>Réessayer</Button>
+      </div>
+    );
   }
 
   return (

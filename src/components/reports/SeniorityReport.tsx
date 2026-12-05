@@ -56,7 +56,7 @@ export const SeniorityReport = () => {
 
     const { data: profiles } = await supabase
       .from("profiles")
-      .select("id, full_name, unit_id, date_entree_fonction, professor_date_entree_fonction, professor_grade, professor_salary, position_id, organizational_units(name), positions(name)")
+      .select("id, full_name, unit_id, date_entree_fonction, professor_date_entree_fonction, professor_grade, professor_salary, position_id, organizational_units!profiles_unit_id_fkey(name), positions(name)")
       .eq("organization_id", organizationId)
       .eq("approval_status", "approved");
 
