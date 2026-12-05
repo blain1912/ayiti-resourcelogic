@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { categoryKey, getEmployeeSalary as computeEmployeeSalary } from "@/lib/payrollAggregation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
@@ -62,7 +63,7 @@ export const PayrollReport = () => {
 
     const [{ data: units }, { data: profiles }, { data: positions }, { data: professorGrades }, { data: categories }] = await Promise.all([
       supabase.from("organizational_units").select("id, name, type").eq("organization_id", organizationId),
-      supabase.from("profiles").select("id, unit_id, position_id, professor_grade, employee_status, employee_category").eq("organization_id", organizationId).eq("approval_status", "approved"),
+      supabase.from("profiles").select("id, unit_id, position_id, professor_grade, professor_salary, employee_status, employee_category").eq("organization_id", organizationId).eq("approval_status", "approved"),
       supabase.from("positions").select("id, name, salary, category_id").eq("organization_id", organizationId),
       supabase.from("professor_grades").select("grade, salary").eq("organization_id", organizationId),
       supabase.from("employee_categories").select("id, name").or(`organization_id.eq.${organizationId},is_template.eq.true`),
@@ -71,19 +72,11 @@ export const PayrollReport = () => {
     if (!profiles) { setLoading(false); return; }
 
     const positionMap = new Map((positions || []).map(p => [p.id, p]));
-    const gradeMap = new Map((professorGrades || []).map(g => [g.grade, g.salary]));
     const categoryMap = new Map((categories || []).map(c => [c.id, c.name]));
 
-    const getEmployeeSalary = (profile: any): number => {
-      let salary = 0;
-      if (profile.position_id && positionMap.has(profile.position_id)) {
-        salary += positionMap.get(profile.position_id)!.salary;
-      }
-      if (profile.professor_grade && gradeMap.has(profile.professor_grade)) {
-        salary += gradeMap.get(profile.professor_grade)!;
-      }
-      return salary || 0;
-    };
+    const positionSalaries = new Map((positions || []).map(p => [p.id, Number(p.salary) || 0]));
+    const gradeSalaries = new Map((professorGrades || []).map(g => [String(g.grade), Number(g.salary) || 0]));
+    const getEmployeeSalary = (profile: any): number => computeEmployeeSalary(profile, positionSalaries, gradeSalaries);
 
     const activeProfiles = profiles.filter(p => p.employee_status === "actif" || !p.employee_status);
     let grandTotal = 0;
@@ -103,19 +96,19 @@ export const PayrollReport = () => {
     uPayrolls.sort((a, b) => b.totalSalary - a.totalSalary);
 
     // --- By Category ---
-    const catMap = new Map<string, { count: number; salary: number }>();
+    const catMap = new Map<string, { count: number; salary: number; name: string }>();
     activeProfiles.forEach(p => {
       const pos = p.position_id ? positionMap.get(p.position_id) : null;
       const catId = pos?.category_id || "unknown";
       const catName = catId !== "unknown" ? (categoryMap.get(catId) || "Autre") : (p.employee_category || "Non catégorisé");
-      const key = catId !== "unknown" ? catId : catName;
-      if (!catMap.has(key)) catMap.set(key, { count: 0, salary: 0 });
+      const key = categoryKey(catName);
+      if (!catMap.has(key)) catMap.set(key, { count: 0, salary: 0, name: catName });
       const entry = catMap.get(key)!;
       entry.count++;
       entry.salary += getEmployeeSalary(p);
     });
     const cPayrolls: PayrollRow[] = Array.from(catMap.entries()).map(([key, val]) => {
-      const name = categoryMap.get(key) || key;
+      const name = val.name;
       return { id: key, name, type: "Catégorie", employeeCount: val.count, totalSalary: val.salary, percentage: grandTotal > 0 ? (val.salary / grandTotal) * 100 : 0 };
     }).sort((a, b) => b.totalSalary - a.totalSalary);
 
