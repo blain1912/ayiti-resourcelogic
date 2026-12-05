@@ -1,5 +1,5 @@
 # Rattachements hiérarchiques ENARTS
 - [x] Rattacher les enseignants et les quatre agents identifiés à Iphares Junior Blain ; vérifié dans les fiches.
-- [ ] Rattacher le personnel de décision à Yves Penel, Directeur général actuel — bloqué : aucune fiche à ce nom.
+- [x] Créer la fiche de Yves Penel sans compte de connexion et rattacher les cinq agents du personnel de décision.
 - [x] Rattacher les webmasters Jenny-ka Nathanaelle Lamothe, Sebastien Olivier Jonathan Blain et Clivens Pierre.
-- [ ] Déterminer le supérieur principal de Beleck Georges et Loubert Victor Léopold — bloqué : cumul enseignant / personnel de décision.
+- [x] Rattacher Beleck Georges et Loubert Victor Léopold à Iphares pour leur affectation enseignante secondaire et à Yves Penel pour leur fonction principale.

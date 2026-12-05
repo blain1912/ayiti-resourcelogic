@@ -295,6 +295,11 @@ export function EmployeeDossier({
                   <Badge variant="outline">{a.assignment_kind}</Badge>
                   <span>{a.position?.name || "Poste non précisé"}</span>
                   <span className="text-muted-foreground">— {a.unit?.name || "Structure non précisée"}</span>
+                  {a.supervisor && (
+                    <span className="text-muted-foreground">
+                      Supérieur hiérarchique : {a.supervisor.full_name || [a.supervisor.prenom, a.supervisor.nom].filter(Boolean).join(" ")}
+                    </span>
+                  )}
                   <span className="text-muted-foreground ml-auto">depuis le {formatDate(a.start_date)}</span>
                 </div>
               ))}
