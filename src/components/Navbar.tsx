@@ -2,7 +2,8 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useOrganizationTheme } from "@/contexts/OrganizationThemeContext";
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, Calendar, FileText, Settings, Globe, LogOut, LogIn, UserCircle, ClipboardCheck, CreditCard, CheckSquare, QrCode, ChevronDown, Shield, Menu, ScanLine, Activity, FileBarChart, Briefcase, Cake, Gift, Heart, BookOpen, Clock, ArrowRightLeft, ShieldCheck, GraduationCap } from "lucide-react";
+import { LayoutDashboard, Users, Calendar, FileText, Settings, Globe, LogOut, LogIn, UserCircle, ClipboardCheck, CreditCard, CheckSquare, QrCode, ChevronDown, Shield, Menu, ScanLine, Activity, FileBarChart, Briefcase, Cake, Gift, Heart, BookOpen, Clock, ArrowRightLeft, ShieldCheck, GraduationCap, Landmark, CalendarRange } from "lucide-react";
+import { useAccountingAccess } from "@/hooks/useAccountingAccess";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,6 +24,8 @@ export default function Navbar() {
   const { user, signOut } = useAuth();
   const { organization } = useOrganization();
   const { organization: themeOrganization, isCustomDomain } = useOrganizationTheme();
+  const accounting = useAccountingAccess();
+  const showAccounting = !!user && !!accounting.data?.moduleEnabled && !!accounting.data?.canView;
   const [isRH, setIsRH] = useState(false);
   const [isSuperAdmin, setIsSuperAdmin] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -308,6 +311,39 @@ export default function Navbar() {
                       <Link to="/correspondence" className="flex items-center cursor-pointer">
                         <FileText className="h-4 w-4 mr-2" />
                         Correspondance
+                      </Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+
+              {/* Comptabilité - institutions où le module est activé */}
+              {showAccounting && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="sm" className="gap-1">
+                      <Landmark className="h-4 w-4" />
+                      Comptabilité
+                      <ChevronDown className="h-3 w-3" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="bg-background z-50 w-56">
+                    <DropdownMenuItem asChild>
+                      <Link to="/payroll" className="flex items-center cursor-pointer">
+                        <FileBarChart className="h-4 w-4 mr-2" />
+                        États d'émargement
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to="/accounting/periods" className="flex items-center cursor-pointer">
+                        <CalendarRange className="h-4 w-4 mr-2" />
+                        Exercices et périodes
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to="/accounting/staff" className="flex items-center cursor-pointer">
+                        <ShieldCheck className="h-4 w-4 mr-2" />
+                        Habilitations
                       </Link>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -659,6 +695,33 @@ export default function Navbar() {
                   <Button variant="ghost" size="sm" className="w-full justify-start gap-2">
                     <FileText className="h-4 w-4" />
                     Correspondance
+                  </Button>
+                </Link>
+              </div>
+            )}
+
+            {/* Comptabilité */}
+            {showAccounting && (
+              <div className="space-y-1 pt-2 border-t">
+                <div className="px-3 py-2 text-sm font-semibold text-muted-foreground">
+                  Comptabilité
+                </div>
+                <Link to="/payroll" onClick={() => setMobileMenuOpen(false)}>
+                  <Button variant="ghost" size="sm" className="w-full justify-start gap-2">
+                    <FileBarChart className="h-4 w-4" />
+                    États d'émargement
+                  </Button>
+                </Link>
+                <Link to="/accounting/periods" onClick={() => setMobileMenuOpen(false)}>
+                  <Button variant="ghost" size="sm" className="w-full justify-start gap-2">
+                    <CalendarRange className="h-4 w-4" />
+                    Exercices et périodes
+                  </Button>
+                </Link>
+                <Link to="/accounting/staff" onClick={() => setMobileMenuOpen(false)}>
+                  <Button variant="ghost" size="sm" className="w-full justify-start gap-2">
+                    <ShieldCheck className="h-4 w-4" />
+                    Habilitations
                   </Button>
                 </Link>
               </div>

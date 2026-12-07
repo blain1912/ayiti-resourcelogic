@@ -152,6 +152,134 @@ export type Database = {
           },
         ]
       }
+      accounting_module_settings: {
+        Row: {
+          enabled: boolean
+          enabled_at: string
+          organization_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          enabled_at?: string
+          organization_id: string
+        }
+        Update: {
+          enabled?: boolean
+          enabled_at?: string
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "accounting_module_settings_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      accounting_permission_log: {
+        Row: {
+          action: string
+          actor_name: string | null
+          actor_profile_id: string | null
+          actor_user_id: string
+          beneficiary_name: string | null
+          beneficiary_profile_id: string
+          created_at: string
+          id: string
+          organization_id: string
+          permission: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_name?: string | null
+          actor_profile_id?: string | null
+          actor_user_id: string
+          beneficiary_name?: string | null
+          beneficiary_profile_id: string
+          created_at?: string
+          id?: string
+          organization_id: string
+          permission: string
+        }
+        Update: {
+          action?: string
+          actor_name?: string | null
+          actor_profile_id?: string | null
+          actor_user_id?: string
+          beneficiary_name?: string | null
+          beneficiary_profile_id?: string
+          created_at?: string
+          id?: string
+          organization_id?: string
+          permission?: string
+        }
+        Relationships: []
+      }
+      accounting_staff: {
+        Row: {
+          can_deliver_cheques: boolean
+          can_register_cheques: boolean
+          created_at: string
+          designated_at: string
+          designated_by: string | null
+          id: string
+          is_active: boolean
+          organization_id: string
+          profile_id: string
+          revoked_at: string | null
+          revoked_by: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          can_deliver_cheques?: boolean
+          can_register_cheques?: boolean
+          created_at?: string
+          designated_at?: string
+          designated_by?: string | null
+          id?: string
+          is_active?: boolean
+          organization_id: string
+          profile_id: string
+          revoked_at?: string | null
+          revoked_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          can_deliver_cheques?: boolean
+          can_register_cheques?: boolean
+          created_at?: string
+          designated_at?: string
+          designated_by?: string | null
+          id?: string
+          is_active?: boolean
+          organization_id?: string
+          profile_id?: string
+          revoked_at?: string | null
+          revoked_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "accounting_staff_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "accounting_staff_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       attendance: {
         Row: {
           check_in_time: string | null
@@ -1325,6 +1453,45 @@ export type Database = {
             columns: ["supervisor_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fiscal_years: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          end_date: string
+          id: string
+          label: string
+          organization_id: string
+          start_date: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          end_date: string
+          id?: string
+          label: string
+          organization_id: string
+          start_date: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          end_date?: string
+          id?: string
+          label?: string
+          organization_id?: string
+          start_date?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fiscal_years_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
@@ -2803,6 +2970,122 @@ export type Database = {
           },
         ]
       }
+      payroll_period_events: {
+        Row: {
+          action: string
+          actor_name: string | null
+          actor_user_id: string
+          created_at: string
+          id: string
+          organization_id: string
+          period_id: string
+          period_key: string
+          reason: string | null
+          scope: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_name?: string | null
+          actor_user_id: string
+          created_at?: string
+          id?: string
+          organization_id: string
+          period_id: string
+          period_key: string
+          reason?: string | null
+          scope: string
+        }
+        Update: {
+          action?: string
+          actor_name?: string | null
+          actor_user_id?: string
+          created_at?: string
+          id?: string
+          organization_id?: string
+          period_id?: string
+          period_key?: string
+          reason?: string | null
+          scope?: string
+        }
+        Relationships: []
+      }
+      payroll_periods: {
+        Row: {
+          created_at: string
+          distribution_closed_at: string | null
+          distribution_closed_by: string | null
+          distribution_status: string
+          fiscal_year_id: string
+          id: string
+          organization_id: string
+          payroll_closed_at: string | null
+          payroll_closed_by: string | null
+          payroll_opened_at: string | null
+          payroll_opened_by: string | null
+          payroll_status: string
+          period_key: string
+          period_month: string
+          responsible_name: string | null
+          responsible_profile_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          distribution_closed_at?: string | null
+          distribution_closed_by?: string | null
+          distribution_status?: string
+          fiscal_year_id: string
+          id?: string
+          organization_id: string
+          payroll_closed_at?: string | null
+          payroll_closed_by?: string | null
+          payroll_opened_at?: string | null
+          payroll_opened_by?: string | null
+          payroll_status?: string
+          period_key: string
+          period_month: string
+          responsible_name?: string | null
+          responsible_profile_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          distribution_closed_at?: string | null
+          distribution_closed_by?: string | null
+          distribution_status?: string
+          fiscal_year_id?: string
+          id?: string
+          organization_id?: string
+          payroll_closed_at?: string | null
+          payroll_closed_by?: string | null
+          payroll_opened_at?: string | null
+          payroll_opened_by?: string | null
+          payroll_status?: string
+          period_key?: string
+          period_month?: string
+          responsible_name?: string | null
+          responsible_profile_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payroll_periods_fiscal_year_id_fkey"
+            columns: ["fiscal_year_id"]
+            isOneToOne: false
+            referencedRelation: "fiscal_years"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payroll_periods_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pension_requests: {
         Row: {
           age_years: number | null
@@ -4002,6 +4285,40 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accounting_assert_da: {
+        Args: { _organization_id: string }
+        Returns: undefined
+      }
+      accounting_designate_staff: {
+        Args: { _organization_id: string; _profile_id: string }
+        Returns: string
+      }
+      accounting_log_permission: {
+        Args: {
+          _action: string
+          _beneficiary: string
+          _organization_id: string
+          _permission: string
+        }
+        Returns: undefined
+      }
+      accounting_module_enabled: {
+        Args: { _organization_id: string }
+        Returns: boolean
+      }
+      accounting_revoke_staff: {
+        Args: { _organization_id: string; _profile_id: string }
+        Returns: undefined
+      }
+      accounting_set_permission: {
+        Args: {
+          _granted: boolean
+          _organization_id: string
+          _permission: string
+          _profile_id: string
+        }
+        Returns: undefined
+      }
       calculate_leave_days: {
         Args: { end_date: string; start_date: string }
         Returns: number
@@ -4010,8 +4327,16 @@ export type Database = {
         Args: { _organization_id: string; _user_id: string }
         Returns: boolean
       }
+      can_manage_payroll: {
+        Args: { _organization_id: string; _user_id: string }
+        Returns: boolean
+      }
       can_read_employee_document_path: {
         Args: { _path: string; _user_id: string }
+        Returns: boolean
+      }
+      can_view_payroll: {
+        Args: { _organization_id: string; _user_id: string }
         Returns: boolean
       }
       check_previous_steps_approved: {
@@ -4036,6 +4361,14 @@ export type Database = {
           _organization_id: string
         }
         Returns: string
+      }
+      has_accounting_permission: {
+        Args: {
+          _organization_id: string
+          _permission: string
+          _user_id: string
+        }
+        Returns: boolean
       }
       has_admin_role: {
         Args: { _organization_id: string; _user_id: string }
@@ -4114,6 +4447,10 @@ export type Database = {
         }
         Returns: string
       }
+      is_accounting_staff: {
+        Args: { _organization_id: string; _user_id: string }
+        Returns: boolean
+      }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
       list_attachable_representations: {
         Args: { _organization_id: string }
@@ -4124,6 +4461,19 @@ export type Database = {
           name: string
           type: string
         }[]
+      }
+      payroll_create_fiscal_year: {
+        Args: { _organization_id: string; _start_year: number }
+        Returns: string
+      }
+      payroll_period_transition: {
+        Args: {
+          _action: string
+          _period_id: string
+          _reason?: string
+          _scope: string
+        }
+        Returns: undefined
       }
       storage_path_in_user_org: {
         Args: { _path: string; _user_id: string }

@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
 import { DollarSign, Upload, FileText, Download, Trash2, Loader2, Calendar, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useAccountingAccess } from "@/hooks/useAccountingAccess";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 
@@ -43,6 +44,8 @@ import {
 } from "@/lib/fiscalYear";
 
 const Payroll = () => {
+  const access = useAccountingAccess();
+  const readOnly = !access.data?.canManage;
   const [organizationId, setOrganizationId] = useState<string | null>(null);
   const [docs, setDocs] = useState<EmargementDoc[]>([]);
   const [loading, setLoading] = useState(true);
@@ -194,6 +197,13 @@ const Payroll = () => {
             </p>
           </div>
 
+          {readOnly ? (
+            access.data?.moduleEnabled && (
+              <p className="text-sm text-muted-foreground border rounded-md px-3 py-2 max-w-sm">
+                Consultation seule : la gestion des états de paie est réservée au Directeur administratif et aux agents de la Comptabilité.
+              </p>
+            )
+          ) : (
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
               <Button className="gap-2">
@@ -272,6 +282,7 @@ const Payroll = () => {
               </DialogFooter>
             </DialogContent>
           </Dialog>
+          )}
         </div>
 
         <Card>
@@ -345,6 +356,7 @@ const Payroll = () => {
                                 <Download className="h-4 w-4" />
                               </a>
                             </Button>
+{!readOnly && (
                             <Button
                               variant="ghost"
                               size="sm"
@@ -353,6 +365,7 @@ const Payroll = () => {
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
+                            )}
                           </div>
                         </TableCell>
                       </TableRow>

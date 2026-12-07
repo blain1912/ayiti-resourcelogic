@@ -57,6 +57,8 @@ import Pension from "./pages/Pension";
 import PensionOverview from "./pages/PensionOverview";
 import Payroll from "./pages/Payroll";
 import PayrollDetail from "./pages/PayrollDetail";
+import AccountingStaff from "./pages/AccountingStaff";
+import AccountingPeriods from "./pages/AccountingPeriods";
 import SocialBenefits from "./pages/SocialBenefits";
 import Terms from "./pages/Terms";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -110,6 +112,8 @@ const App = () => (
             <Route path="/pension-overview" element={<ProtectedRoute><PensionOverview /></ProtectedRoute>} />
             <Route path="/payroll" element={<ProtectedRoute><Payroll /></ProtectedRoute>} />
             <Route path="/payroll/:id" element={<ProtectedRoute><PayrollDetail /></ProtectedRoute>} />
+            <Route path="/accounting/staff" element={<ProtectedRoute><AccountingStaff /></ProtectedRoute>} />
+            <Route path="/accounting/periods" element={<ProtectedRoute><AccountingPeriods /></ProtectedRoute>} />
             <Route path="/social-benefits" element={<ProtectedRoute><SocialBenefits /></ProtectedRoute>} />
             <Route path="/units" element={<ProtectedRoute><UnitsList /></ProtectedRoute>} />
             <Route path="/units" element={<ProtectedRoute><UnitsList /></ProtectedRoute>} />

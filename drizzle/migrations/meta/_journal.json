@@ -15,6 +15,20 @@
       "when": 1796431297927,
       "tag": "0001_restrict_platform_settings_read_to_legal_info",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796645055737,
+      "tag": "0002_paie_phase1_gouvernance_periodes",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796645203462,
+      "tag": "0003_paie_phase1_retrait_ecritures_directes",
+      "breakpoints": true
     }
   ]
 }

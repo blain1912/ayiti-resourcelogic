@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useAccountingAccess } from "@/hooks/useAccountingAccess";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -60,6 +61,8 @@ const fmt = (n: number) =>
 
 const PayrollDetail = () => {
   const { id } = useParams<{ id: string }>();
+  const access = useAccountingAccess();
+  const readOnly = !access.data?.canManage;
   const [doc, setDoc] = useState<EmargementDoc | null>(null);
   const [rows, setRows] = useState<PayrollRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -361,10 +364,12 @@ const PayrollDetail = () => {
                 <Download className="h-4 w-4 mr-1" /> PDF MEF
               </a>
             </Button>
+{!readOnly && (
             <Button onClick={handleExtract} disabled={extracting} size="sm">
               {extracting ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : <Sparkles className="h-4 w-4 mr-1" />}
               {rows.length ? "Ré-extraire" : "Extraction automatique"}
             </Button>
+            )}
             <Button variant="outline" size="sm" onClick={handleCreateEmployees} disabled={creatingEmployees || !rows.length}>
               {creatingEmployees ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : <Users className="h-4 w-4 mr-1" />}
               Créer les employés manquants
@@ -426,7 +431,7 @@ const PayrollDetail = () => {
                   <option value="paye">Payés</option>
                   <option value="non_paye">Non payés</option>
                 </select>
-                {visibleRows.length > 0 && (
+                {!readOnly && visibleRows.length > 0 && (
                   <Button size="sm" variant="outline" className="h-8" onClick={markAllPaid}>
                     Marquer tous payés
                   </Button>
@@ -469,6 +474,7 @@ const PayrollDetail = () => {
                         <TableCell>
                           <Checkbox
                             checked={r.status === "paye"}
+                            disabled={readOnly}
                             onCheckedChange={() => togglePaid(r)}
                           />
                         </TableCell>
@@ -509,6 +515,7 @@ const PayrollDetail = () => {
                           <Input
                             value={r.payment_method || ""}
                             onChange={(e) => updateField(r.id, "payment_method", e.target.value)}
+                            disabled={readOnly}
                             placeholder="Chèque/Cash..."
                             className="h-7 text-xs"
                           />
@@ -517,6 +524,7 @@ const PayrollDetail = () => {
                           <Input
                             value={r.payment_reference || ""}
                             onChange={(e) => updateField(r.id, "payment_reference", e.target.value)}
+                            disabled={readOnly}
                             placeholder="Référence"
                             className="h-7 text-xs"
                           />

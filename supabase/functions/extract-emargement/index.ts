@@ -70,14 +70,14 @@ Deno.serve(async (req) => {
       .single();
     if (docErr || !doc) throw new Error("Document introuvable");
 
-    // Check user is admin/HR of this org
-    const { data: roles } = await admin
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", user.id)
-      .eq("organization_id", doc.organization_id);
-    const allowedRoles = ["admin", "directeur_general", "directeur_administratif", "directeur_rh"];
-    if (!roles?.some((r: any) => allowedRoles.includes(r.role))) {
+    // Droit de gestion de la paie, décidé par le serveur (DA + agents de la
+    // Comptabilité là où le module est activé ; direction ailleurs).
+    const { data: canManage, error: accessErr } = await admin.rpc("can_manage_payroll", {
+      _user_id: user.id,
+      _organization_id: doc.organization_id,
+    });
+    if (accessErr) throw new Error("Vérification des droits impossible");
+    if (canManage !== true) {
       return new Response(JSON.stringify({ error: "Accès refusé" }), {
         status: 403,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
