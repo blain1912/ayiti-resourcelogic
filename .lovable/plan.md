@@ -1,49 +1,64 @@
-# Phase 1 Paie ENARTS — Corrections en recette et tests restants
+# Phase 1 Paie ENARTS — Corrections en recette, délégation DRH et tests restants
 
-## 1. Décisions enregistrées (09/12/2026)
+## 1. Décisions enregistrées
 
-- Choix A : les règles de paie restent actives en production. Aucun réglage de production n'est touché.
-- Les quatre anomalies sont corrigées exclusivement dans le brouillon « Recette GRHPro Plus ».
-- Création et régularisation des dossiers employés : réservées à la DRH. La Comptabilité signale les lignes non reconnues, sans créer de dossier.
-- Consigné pour la Phase 2, non démarrée : l'état d'émargement MEF est réservé aux titulaires nommés, pour le salaire ordinaire. Contractuels, boni (13e mois), gratification / subvention rentrée (14e mois), primes, arriérés et autres rémunérations auront des documents distincts.
+- Règles de paie maintenues actives en production (choix A).
+- Corrections et tests uniquement dans le brouillon « Recette GRHPro Plus ».
+- Dossiers employés : création et régularisation réservées à la DRH. Le Directeur RH peut déléguer ce droit, nommément, à des agents de la DRH : habilitation individuelle, facultative, révocable, journalisée, contrôlée côté serveur, sans droit sur la paie.
+- La Comptabilité signale les employés non reconnus, sans créer de dossier.
+- Consigné pour la Phase 2, non démarrée : état MEF réservé aux titulaires nommés pour le salaire ordinaire ; documents distincts pour contractuels, 13e mois, 14e mois, primes, arriérés et autres.
 
-## 2. Contrainte de méthode
+## 2. Constats vérifiés aujourd'hui
 
-Cette conversation agit sur l'application réelle : elle ne peut pas modifier la recette. Les corrections sont donc confiées à la conversation du brouillon, à partir d'une consigne que je lui transmets une fois ce plan approuvé. Je ne touche à aucun fichier ni à aucune donnée de l'application réelle.
+- Aucune habilitation RH individuelle n'existe : la création de dossiers repose uniquement sur les rôles.
+- Depuis un état d'émargement, la création est aujourd'hui permise à l'administrateur, au DG, au Directeur administratif et au DRH.
+- Le mécanisme « désignation nominative + journal » de la Comptabilité existe et sert de modèle ; il n'est pas réutilisable tel quel, car il donne des droits sur la paie.
 
 ## 3. Corrections à faire dans la recette
 
-1. Bouton « PDF MEF » et lien vers l'état : ouverture par un lien temporaire créé au moment du clic, pour les seules personnes autorisées à consulter la paie. L'adresse enregistrée n'est pas réécrite.
-2. « Créer les employés manquants » : visible et utilisable par la DRH seulement. Le contrôle serveur de cette action est aligné sur la même règle. Pour la Comptabilité et le Directeur administratif : les lignes non reconnues sont affichées comme « à signaler à la DRH », sans bouton de création.
-3. Entrée « Paie » du menu RH : affichée seulement aux personnes autorisées à consulter la paie (plus aux secrétaires).
-4. Comptes de direction sans fiche d'agent : l'affichage des droits se calcule à partir du rattachement du compte, comme le serveur.
+1. Bouton « PDF MEF » : lien temporaire créé au clic, pour les seules personnes autorisées à consulter la paie.
+2. Dossiers depuis un état d'émargement :
+   - Comptabilité et Directeur administratif : bouton « Signaler à la DRH » sur les lignes non reconnues ; plus de bouton de création.
+   - DRH et agents délégués : liste « Employés signalés » dans l'espace RH, limitée à l'identité (nom, NIF, code, période), sans montant ; création du dossier depuis cette liste.
+   - Directeur RH : écran pour déléguer et retirer ce droit, avec journal non modifiable (auteur, bénéficiaire, opération, date et heure).
+3. Entrée « Paie » du menu RH : affichée seulement aux personnes autorisées à consulter la paie.
+4. Comptes de direction sans fiche d'agent : droits d'affichage calculés comme le serveur.
 
-Un test automatique par règle modifiée. Rien n'est publié ni accepté.
-
-Point à confirmer : au point 2, « DRH » désigne le rôle Directeur des ressources humaines seul. L'administrateur de l'institution, le DG et le Directeur administratif ne créent plus de dossier depuis cet écran.
+Périmètre : ENARTS (institutions où le module est activé). L'ajout d'un employé depuis la liste des employés n'est pas modifié.
 
 ## 4. Tests restants
 
-En recette, avec les comptes fictifs :
+En recette, comptes fictifs :
+1. Nouveaux liens d'activation, puis protocole Phase 1 complet.
+2. Les quatre corrections, écran et serveur.
+3. Délégation : accordée, retirée, journalisée ; refusée à tout autre que le Directeur RH ; l'agent délégué ne voit aucune ligne ni aucun montant de paie ; la Comptabilité ne peut pas créer de dossier.
+4. Concurrence, mobile, super administrateur fictif.
 
-1. Nouveaux liens d'activation, puis protocole Phase 1 : désignation, quatre combinaisons de droits, révocation, exercice, ouverture, clôture, réouverture motivée, refus pour DG et DRH.
-2. Les quatre corrections : PDF ouvert par un compte autorisé, refusé à un employé ordinaire et sans connexion ; création de dossier permise à la DRH, refusée aux autres côté écran et côté serveur ; menu des secrétaires ; compte de direction sans fiche.
-3. Concurrence : deux sessions lancent en même temps la même ouverture de période, la même désignation, la même création d'exercice. Attendu : une seule réussit, une seule entrée au journal.
-4. Mobile : menu et trois écrans à largeur téléphone.
-5. Super administrateur fictif : aucun accès à la paie.
+En production, sans moi : lecture seule par Steve Paillant et un DRH, puis par vous sur egrhenarts.site. Ensuite bilan écrit et votre décision.
 
-En production, sans intervention de ma part :
+## 5. Consigne exacte à coller dans la conversation du brouillon « Recette GRHPro Plus »
 
-6. Lecture seule par le titulaire du compte (Steve Paillant, puis un DRH) : ouvrir le menu Comptabilité et les trois écrans, sans rien créer, et rapporter ce qu'il voit.
-7. Même vérification visuelle par vous sur egrhenarts.site.
+> Travailler uniquement dans cette recette. Avant toute modification, confirmer que la base, les comptes, les fichiers et les fonctions serveur de ce brouillon sont séparés de l'application réelle ; si un seul de ces points n'est pas confirmé, s'arrêter et me le dire. Ne rien publier, ne pas accepter le brouillon, ne pas commencer la Phase 2, ne se connecter à aucun compte réel, n'utiliser que des comptes et données fictifs.
+>
+> A. Générer de nouveaux liens d'activation pour papoucheblain1911@gmail.com et metblain@gmail.com, après avoir vérifié avec un compte fictif la redirection et la durée de validité ; me les donner ici, sans les ouvrir.
+>
+> B. Corriger :
+> 1. Le bouton « PDF MEF » et le lien vers l'état : lien temporaire créé au clic, réservé aux personnes autorisées à consulter la paie ; ne pas réécrire l'adresse enregistrée.
+> 2. Retirer « Créer les employés manquants » pour la Comptabilité, le Directeur administratif, le DG et l'administrateur. Le remplacer par « Signaler à la DRH » sur les lignes non reconnues.
+> 3. Créer une habilitation « création des dossiers employés » : accordée et retirée nommément par le Directeur RH seul, individuelle, facultative, révocable, journal non modifiable (auteur, bénéficiaire, opération, date et heure du serveur), contrôlée côté serveur, sans aucun droit sur la paie. Ajouts uniquement, sur le modèle des habilitations de la Comptabilité ; ne modifier aucun rôle et n'élargir aucun accès existant.
+> 4. Donner au DRH et aux agents délégués une liste « Employés signalés » limitée à l'identité (nom, NIF, code, période), sans montant, d'où ils créent le dossier. Contrôle serveur : DRH ou agent délégué de l'institution uniquement.
+> 5. N'afficher l'entrée « Paie » du menu RH qu'aux personnes autorisées à consulter la paie.
+> 6. Calculer l'affichage des droits des comptes de direction sans fiche d'agent à partir du rattachement du compte.
+> Ne pas modifier l'ajout d'un employé depuis la liste des employés. Un test automatique par règle.
+>
+> C. Tester et rapporter, en distinguant ce qui a réellement été exécuté : protocole Phase 1 ; chaque correction côté écran et côté serveur ; délégation accordée, retirée, journalisée et refusée aux autres ; agent délégué sans accès aux lignes ni aux montants ; deux opérations simultanées (ouverture de période, désignation, création d'exercice) ; écrans à largeur téléphone ; super administrateur fictif sans accès à la paie.
 
-Ensuite : bilan écrit, puis votre décision d'acceptation définitive.
+## 6. Ce qui ne sera pas fait
 
-## 5. Ce qui ne sera pas fait
-
-Aucune modification ni publication de la production, aucune acceptation du brouillon, aucune connexion à un compte réel, aucun démarrage de la Phase 2.
+Aucune modification ni publication de la production, aucune acceptation du brouillon, aucune connexion à un compte réel, aucune Phase 2.
 
 ## Détails techniques
 
-- Fichiers concernés dans le brouillon : `Payroll.tsx`, `PayrollDetail.tsx` (lien signé de courte durée dérivé du chemin ; bouton de création conditionné au rôle `directeur_rh`), `create-employees-from-emargement` (contrôle `directeur_rh` de l'institution), `Navbar.tsx` (entrée Paie conditionnée à `canView`), `useAccountingAccess` et `accountingAccess.ts` (institution lue depuis `user_roles` quand la fiche manque).
-- Les fonctions serveur du brouillon se déploient dans son propre environnement ; à vérifier par le brouillon avant de modifier `create-employees-from-emargement`, et s'arrêter si l'isolation n'est pas confirmée.
+- Nouvelles tables dans la base de la recette : habilitations RH, journal, signalements ; écritures par fonctions `security definer` uniquement ; lecture des signalements sans jointure sur `payroll_payments`.
+- `create-employees-from-emargement` : contrôle remplacé par DRH ou délégué ; `has_hr_access` et la règle d'insertion de `profiles` inchangées.
+- Fichiers : `Payroll.tsx`, `PayrollDetail.tsx`, `Navbar.tsx`, `useAccountingAccess`, `accountingAccess.ts`.
